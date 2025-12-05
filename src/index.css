@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+[data-theme='barovia'] {
+  --background: 222 47% 11%; /* slate-950 */
+  --card: 222 47% 15%; /* slate-900 */
+  --primary: 264 72% 60%; /* violet-600 */
+  --secondary: 215 20% 65%; /* slate-400 */
+  --muted: 214 13% 40%; /* slate-500-ish */
+  --foreground: 214 32% 91%; /* slate-100 */
+  --border: 222 36% 25%; /* subtle slate border */
+}
+
+[data-theme='avernus'] {
+  --background: 24 10% 10%; /* stone-950 */
+  --card: 25 14% 11%; /* stone-900 (#1c1917) */
+  --primary: 343 74% 43%; /* rose-700 (#be123c) */
+  --secondary: 32 69% 36%; /* amber-700 (#b45309) */
+  --muted: 30 8% 55%; /* warm muted text */
+  --foreground: 25 13% 82%; /* stone-200 */
+  --border: 25 10% 24%; /* subtle warm border */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: hsl(var(--background));
+  background-image: url('/grid.svg'), radial-gradient(1200px at 10% 20%, hsla(var(--primary), 0.08), transparent 45%), radial-gradient(900px at 70% 10%, hsla(var(--secondary), 0.12), transparent 40%), radial-gradient(1000px at 50% 90%, hsla(var(--muted), 0.08), transparent 40%);
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+.glass-panel {
+  background-color: hsl(var(--card) / 0.8);
+  border: 1px solid hsl(var(--border) / 0.6);
+  @apply backdrop-blur-xl shadow-lg;
+}
+
+.title-accent {
+  @apply font-display text-3xl text-foreground tracking-wide;
+}
+}
